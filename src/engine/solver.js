@@ -420,7 +420,7 @@ export function solveTransientNetwork(components, wires, powered) {
   const vp = powered ? (fg ? Number(fg.params.vpp ?? 10) / 2 : Number(xfmr?.params.vSecPeak ?? 5)) : 0;
   const waveform = fg?.params.waveform || 'sine';
 
-  const cycles = 2.5;
+  const cycles = 3;
   const totalTime = cycles / Math.max(1, freq);
   const steps = 240;
   const dt = totalTime / steps;
@@ -574,9 +574,9 @@ export function solveTransientNetwork(components, wires, powered) {
     }
   }
 
-  // Compute steady-state metrics from the last cycle
-  const steadyStart = Math.floor(steps * 0.55);
-  const steady = ch1.slice(steadyStart);
+  // Compute steady-state metrics from the last exact cycle
+  const stepsPerCycle = Math.round(steps / cycles);
+  const steady = ch1.slice(steps - stepsPerCycle);
   const vMax = Math.max(...steady);
   const vMin = Math.min(...steady);
   const vDc = steady.reduce((a, b) => a + b, 0) / steady.length;
