@@ -1,0 +1,16 @@
+{
+  "name": "feee_lab",
+  "version": "1.0.0",
+  "description": "Foundations of Electrical and Electronics Engineering (FIC 120L) Virtual Lab",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}
